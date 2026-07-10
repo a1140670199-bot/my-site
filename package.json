@@ -5,5 +5,5 @@
   "type": "module",
   "scripts": { "dev": "vite", "build": "node scripts/clean-build.js && vite build && node scripts/prepare-sites-build.js", "preview": "vite preview" },
   "dependencies": { "react": "19.2.7", "react-dom": "19.2.7", "lucide-react": "1.22.0" },
-  "devDependencies": { "@vitejs/plugin-react": "6.0.3", "vite": "8.1.2" }
+  "devDependencies": { "@cloudflare/vite-plugin": "1.37.1", "@vitejs/plugin-react": "6.0.3", "vite": "8.1.2", "wrangler": "4.92.0" }
 }
