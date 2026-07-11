@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowUpRight, Mail, MapPin, Phone, Layers3, Network, ChartNoAxesCombined, Sparkles, Play, X } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, Phone, Layers3, Network, ChartNoAxesCombined, Sparkles, Play, X, Copy } from 'lucide-react'
 import './styles.css'
 
 const projects = [
@@ -30,9 +30,9 @@ const portfolioItems = [
 ]
 
 const videoItems = [
-  { id:'01', title:'智慧楼宇', type:'SMART BUILDING', poster:null, src:'/portfolio/video-01.mp4' },
-  { id:'02', title:'智慧管廊', type:'SMART UTILITY TUNNEL', poster:null, src:'/portfolio/video-02.mp4' },
-  { id:'03', title:'AI方案编制', type:'AI SOLUTION DESIGN', poster:null, src:'/portfolio/video-03.mp4' },
+  { id:'01', title:'智慧楼宇', type:'SMART BUILDING', poster:'/portfolio/poster-01.png', src:'/portfolio/video-01.mp4' },
+  { id:'02', title:'智慧管廊', type:'SMART UTILITY TUNNEL', poster:'/portfolio/poster-02.jpg', src:'/portfolio/video-02.mp4' },
+  { id:'03', title:'AI方案编制', type:'AI SOLUTION DESIGN', poster:'/portfolio/poster-03.png', src:'/portfolio/video-03.mp4' },
 ]
 
 function Header(){
@@ -117,12 +117,11 @@ function VideoShowcase(){
 
   return <section className="video-showcase" aria-labelledby="video-showcase-title">
     <div className="video-showcase-head">
-      <div><span>VIDEO SHOWCASE</span><h2 id="video-showcase-title">视频案例</h2></div>
-      <p>点击卡片播放视频</p>
+      <div><span>VIDEO SHOWCASE</span><h2 id="video-showcase-title">视频案例</h2><small>案例来源：智行国际</small></div>
     </div>
     <div className="video-grid">
       {videoItems.map((video, index)=><button className={`video-card video-card-${index + 1}`} type="button" key={video.id} onClick={()=>setActiveVideo(video)} aria-label={`播放${video.title}`}>
-        {video.src ? <video src={video.src} preload="metadata" muted playsInline aria-hidden="true"/> : video.poster && <img src={video.poster} alt=""/>}
+        {video.poster && <img src={video.poster} alt=""/>}
         <span className="video-card-number">{video.id}</span>
         <span className="video-play"><Play fill="currentColor"/></span>
         <span className="video-card-copy"><small>{video.type}</small><strong>{video.title}</strong></span>
@@ -142,7 +141,22 @@ function VideoShowcase(){
   </section>
 }
 
-function App(){return <main id="top">
+function App(){
+  const [showContactCard, setShowContactCard] = useState(false)
+
+  useEffect(()=>{
+    if (!showContactCard) return
+    const previousOverflow = document.body.style.overflow
+    const closeOnEscape = event => { if (event.key === 'Escape') setShowContactCard(false) }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', closeOnEscape)
+    return ()=>{
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [showContactCard])
+
+  return <main id="top">
   <Header/>
   <section className="hero">
     <div className="hero-media" aria-hidden="true"/><div className="hero-shade"/>
@@ -160,7 +174,7 @@ function App(){return <main id="top">
 
   <section className="section about" id="about"><div className="section-label"><span>02</span><h2>个人经历</h2></div>
     <div className="about-layout"><figure className="profile-illustration"><img src="/assets/engineer-anime.png" alt="戴眼镜的理工男动漫形象"/></figure>
-      <div className="bio"><p className="role">ENGINEERING DIGITALIZATION</p><h3>林晓杰</h3><strong>工程数字化实施工程师</strong><p>道路与交通工程硕士，拥有市政道路全周期设计、路况检测、工程试验与科研经历。如今把工程逻辑转化为数字化实施能力，用更清晰的数据、更可靠的协同推动复杂项目落地。</p>
+      <div className="bio"><p className="role">ENGINEERING DIGITALIZATION</p><h3>林晓杰</h3><strong>工程数字化实施工程师</strong><p>交通运输专业硕士研究生，具备市政道路设计、路况检测、工程试验与科研训练背景。关注工程数字化与 AI 技术演进，是 GPT、Claude 等前沿大模型工具的深度用户，善于将工程逻辑、数据思维与智能工具结合，提升方案整理、协同沟通与项目实施效率。</p>
         <div className="contact-mini"><a href="tel:13824121205"><Phone/>138 2412 1205</a><a href="mailto:1140670199@qq.com"><Mail/>1140670199@qq.com</a><span><MapPin/>中国 · 广东</span></div></div>
       <div className="stats"><div><b>7+</b><span>年工程学习与实践</span></div><div><b>3</b><span>项核心科研项目</span></div><div><b>4</b><span>类工程实践场景</span></div><div><b>5+</b><span>专业协同方向</span></div></div>
     </div>
@@ -171,7 +185,42 @@ function App(){return <main id="top">
 
   <section className="section strengths" id="strengths"><div className="section-label"><span>04</span><h2>个人优势</h2></div><div className="strength-grid">{strengths.map(([Icon,t,d],i)=><article key={t}><div><Icon/><em>0{i+1}</em></div><h3>{t}</h3><p>{d}</p></article>)}</div></section>
 
-  <section className="contact" id="contact"><div className="contact-top"><div className="section-label"><span>05</span><h2>联系我</h2></div><p>AVAILABLE FOR DIGITAL ENGINEERING</p></div><h2>LET’S BUILD</h2><h3>一起把工程做得<span>更好</span></h3><div className="contact-row"><a href="tel:13824121205"><Phone/>138 2412 1205</a><a href="mailto:1140670199@qq.com"><Mail/>1140670199@qq.com</a><span><MapPin/>广东 · 可出差</span><a className="button" href="mailto:1140670199@qq.com">发送邮件 <ArrowUpRight size={19}/></a></div><footer>© 2026 林晓杰 · 工程数字化实施工程师</footer></section>
+  <section className="contact" id="contact">
+    <div className="contact-blueprint" aria-hidden="true"/>
+    <div className="contact-top">
+      <div className="section-label"><span>05</span><h2>联系我</h2></div>
+      <p>AVAILABLE FOR DIGITAL ENGINEERING</p>
+    </div>
+    <div className="contact-hero">
+      <h2>向新而行，共筑未来</h2>
+      <p>ADVANCE WITH CHANGE · BUILD THE FUTURE TOGETHER</p>
+    </div>
+    <div className="contact-panel">
+      <p className="contact-role-line">JAY · 工程数字化实施工程师</p>
+      <div className="contact-pills">
+        <a href="tel:13824121205"><Phone/>138 2412 1205</a>
+        <a href="mailto:1140670199@qq.com"><Mail/>1140670199@qq.com</a>
+      </div>
+      <span className="contact-location"><MapPin/>广东 · 珠海 / 武汉 · 可出差</span>
+      <button className="button contact-cta" type="button" onClick={()=>setShowContactCard(true)}>联系我 <ArrowUpRight size={19}/></button>
+    </div>
+    <footer>© 2026 林晓杰 · 工程数字化实施工程师</footer>
+  </section>
+
+  {showContactCard && <div className="contact-card-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-card-title" onMouseDown={event=>{if(event.target===event.currentTarget)setShowContactCard(false)}}>
+    <div className="contact-card">
+      <button className="contact-card-close" type="button" onClick={()=>setShowContactCard(false)} aria-label="关闭个人信息"><X/></button>
+      <img className="contact-card-avatar" src="/assets/engineer-anime.png" alt="林晓杰动漫形象"/>
+      <h3 id="contact-card-title">林晓杰</h3>
+      <p className="contact-card-location">广东 · 珠海 / 武汉</p>
+      <div className="contact-card-company">
+        <img src="/assets/logo-zhixing.png" alt="中交武汉智行国际工程咨询有限公司"/>
+        <span>中交武汉智行国际工程咨询有限公司</span>
+      </div>
+      <a className="contact-card-line" href="mailto:1140670199@qq.com"><Mail/>1140670199@qq.com</a>
+      <button className="contact-card-line" type="button" onClick={()=>navigator.clipboard?.writeText('jay-links')}><Copy/>微信：jay-links <small>点击复制</small></button>
+    </div>
+  </div>}
   </main>}
 
 createRoot(document.getElementById('root')).render(<App/>)
