@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { ArrowUpRight, Mail, MapPin, Phone, Layers3, Network, ChartNoAxesCombined, Sparkles, Play, X, Copy } from 'lucide-react'
 import './styles.css'
 
+const asset = path => `${import.meta.env.BASE_URL}${path}`
+
 const projects = [
   { no:'01', title:'市政道路全周期设计', meta:'方案研究 / 可行性研究 / 施工图 / 施工配合', text:'担任多项市政工程实际负责人，统筹道路专业设计与桥梁、管线、电气、景观等上下游专业协同。', cls:'road' },
   { no:'02', title:'沥青路面抗滑性能研究', meta:'离散元仿真 / 材料试验 / 机理研究', text:'围绕路面抗滑、旧路纹理重塑与胎路耦合摩擦开展研究，参与国家自然科学基金及省级科技项目。', cls:'texture' },
@@ -30,9 +32,9 @@ const portfolioItems = [
 ]
 
 const videoItems = [
-  { id:'01', title:'智慧楼宇', type:'SMART BUILDING', poster:'/portfolio/poster-01.png', src:'/portfolio/video-01.mp4' },
-  { id:'02', title:'智慧管廊', type:'SMART UTILITY TUNNEL', poster:'/portfolio/poster-02.jpg', src:'/portfolio/video-02.mp4' },
-  { id:'03', title:'AI方案编制', type:'AI SOLUTION DESIGN', poster:'/portfolio/poster-03.png', src:'/portfolio/video-03.mp4' },
+  { id:'01', title:'智慧楼宇', type:'SMART BUILDING', poster:asset('portfolio/poster-01.png'), src:asset('portfolio/video-01.mp4') },
+  { id:'02', title:'智慧管廊', type:'SMART UTILITY TUNNEL', poster:asset('portfolio/poster-02.jpg'), src:asset('portfolio/video-02.mp4') },
+  { id:'03', title:'AI方案编制', type:'AI SOLUTION DESIGN', poster:asset('portfolio/poster-03.png'), src:asset('portfolio/video-03.mp4') },
 ]
 
 function Header(){
@@ -159,21 +161,21 @@ function App(){
   return <main id="top">
   <Header/>
   <section className="hero">
-    <div className="hero-media" aria-hidden="true"/><div className="hero-shade"/>
+    <div className="hero-media" style={{backgroundImage:`url(${asset('assets/hero-v5.png')})`}} aria-hidden="true"/><div className="hero-shade"/>
     <TypingHeadline/>
     <div className="hero-career">
       <div className="career-role"><strong>数字化实施工程师</strong><span>DIGITAL IMPLEMENTATION ENGINEER</span></div>
       <p>履职经历</p>
       <div className="career-logos">
-        <img src="/assets/logo-zhghy.png" alt="珠海市规划设计研究院"/>
-        <img src="/assets/logo-zhixing.png" alt="中交武汉智行国际有限公司"/>
+        <img src={asset('assets/logo-zhghy.png')} alt="珠海市规划设计研究院"/>
+        <img src={asset('assets/logo-zhixing.png')} alt="中交武汉智行国际有限公司"/>
       </div>
     </div>
     <a href="#about" className="scroll">SCROLL <span/></a>
   </section>
 
   <section className="section about" id="about"><div className="section-label"><span>02</span><h2>个人经历</h2></div>
-    <div className="about-layout"><figure className="profile-illustration"><img src="/assets/engineer-anime.png" alt="戴眼镜的理工男动漫形象"/></figure>
+    <div className="about-layout"><figure className="profile-illustration"><img src={asset('assets/engineer-anime.png')} alt="戴眼镜的理工男动漫形象"/></figure>
       <div className="bio"><p className="role">ENGINEERING DIGITALIZATION</p><h3>林晓杰</h3><strong>工程数字化实施工程师</strong><p>交通运输专业硕士研究生，具备市政道路设计、路况检测、工程试验与科研训练背景。关注工程数字化与 AI 技术演进，是 GPT、Claude 等前沿大模型工具的深度用户，善于将工程逻辑、数据思维与智能工具结合，提升方案整理、协同沟通与项目实施效率。</p>
         <div className="contact-mini"><a href="tel:13824121205"><Phone/>138 2412 1205</a><a href="mailto:1140670199@qq.com"><Mail/>1140670199@qq.com</a><span><MapPin/>中国 · 广东</span></div></div>
       <div className="stats"><div><b>7+</b><span>年工程学习与实践</span></div><div><b>3</b><span>项核心科研项目</span></div><div><b>4</b><span>类工程实践场景</span></div><div><b>5+</b><span>专业协同方向</span></div></div>
@@ -210,11 +212,11 @@ function App(){
   {showContactCard && <div className="contact-card-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-card-title" onMouseDown={event=>{if(event.target===event.currentTarget)setShowContactCard(false)}}>
     <div className="contact-card">
       <button className="contact-card-close" type="button" onClick={()=>setShowContactCard(false)} aria-label="关闭个人信息"><X/></button>
-      <img className="contact-card-avatar" src="/assets/engineer-anime.png" alt="林晓杰动漫形象"/>
+      <img className="contact-card-avatar" src={asset('assets/engineer-anime.png')} alt="林晓杰动漫形象"/>
       <h3 id="contact-card-title">林晓杰</h3>
       <p className="contact-card-location">广东 · 珠海 / 武汉</p>
       <div className="contact-card-company">
-        <img src="/assets/logo-zhixing.png" alt="中交武汉智行国际工程咨询有限公司"/>
+        <img src={asset('assets/logo-zhixing.png')} alt="中交武汉智行国际工程咨询有限公司"/>
         <span>中交武汉智行国际工程咨询有限公司</span>
       </div>
       <a className="contact-card-line" href="mailto:1140670199@qq.com"><Mail/>1140670199@qq.com</a>
