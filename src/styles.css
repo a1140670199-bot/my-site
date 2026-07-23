@@ -110,10 +110,12 @@ button.contact-card-line:hover,.contact-card-line:hover{border-color:rgba(43,184
 .career-capabilities span:not(:last-child):after{content:'';width:1px;height:24px;margin:0 24px;background:rgba(255,255,255,.18)}
 .career-capabilities svg{width:22px;height:22px;stroke-width:1.5;color:#2bb8ff;filter:drop-shadow(0 0 10px rgba(43,184,255,.24))}
 .hero-career>p{margin:16px 0 8px;font-size:13px;letter-spacing:.16em;color:rgba(241,246,248,.68)}
-.career-logos{display:flex;align-items:center;justify-content:flex-start;height:42px;column-gap:24px;margin:0}
-.career-logos .career-logo{display:block;height:30px;margin:0;overflow:hidden;color:#fff;filter:brightness(0) invert(1) drop-shadow(0 6px 12px rgba(0,0,0,.24));opacity:.88}
-.career-logo-zhghy{width:235px}
-.career-logo-zhixing{width:198px}
+.career-logos{display:flex;align-items:center;justify-content:flex-start;min-height:42px;column-gap:30px;margin:0}
+.career-company{display:flex;align-items:center;gap:9px;min-width:0}
+.career-company-mark{display:block;flex:none;height:30px;overflow:hidden;filter:brightness(0) invert(1) drop-shadow(0 6px 12px rgba(0,0,0,.24));opacity:.88}
+.career-company-mark-zhghy{width:33px}
+.career-company-mark-zhixing{width:28px}
+.career-company strong{font-size:13px;line-height:1;font-weight:700;letter-spacing:.04em;color:rgba(241,246,248,.82);white-space:nowrap}
 
 @media(max-width:720px){
   .hero-career{left:22px;bottom:clamp(36px,calc(736px - 100vh),76px);width:calc(100vw - 44px)}
@@ -126,8 +128,10 @@ button.contact-card-line:hover,.contact-card-line:hover{border-color:rgba(43,184
   .career-capabilities span:not(:last-child):after{height:18px;margin:0 9px}
   .career-capabilities svg{width:16px;height:16px}
   .hero-career>p{margin:12px 0 6px;font-size:11px}
-  .career-logos{height:34px;column-gap:14px}
-  .career-logos .career-logo{height:22px}
-  .career-logo-zhghy{width:173px}
-  .career-logo-zhixing{width:145px}
+  .career-logos{align-items:flex-start;flex-direction:column;min-height:0;row-gap:8px}
+  .career-company{gap:7px}
+  .career-company-mark{height:24px}
+  .career-company-mark-zhghy{width:26px}
+  .career-company-mark-zhixing{width:22px}
+  .career-company strong{font-size:11px}
 }

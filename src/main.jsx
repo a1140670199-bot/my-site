@@ -175,12 +175,18 @@ function App(){
       </div>
       <p>履职经历</p>
       <div className="career-logos">
-        <svg className="career-logo career-logo-zhghy" viewBox="0 0 1819 232" role="img" aria-label="珠海市规划设计研究院">
-          <image href={asset('assets/logo-zhghy.png')} x="-58" y="-72" width="1920" height="434"/>
-        </svg>
-        <svg className="career-logo career-logo-zhixing" viewBox="0 0 449 68" role="img" aria-label="中交武汉智行国际有限公司">
-          <image href={asset('assets/logo-zhixing.png')} x="0" y="0" width="451" height="68"/>
-        </svg>
+        <div className="career-company">
+          <svg className="career-company-mark career-company-mark-zhghy" viewBox="0 0 254 232" aria-hidden="true">
+            <image href={asset('assets/logo-zhghy.png')} x="-58" y="-72" width="1920" height="434"/>
+          </svg>
+          <strong>珠海市规划设计研究院</strong>
+        </div>
+        <div className="career-company">
+          <svg className="career-company-mark career-company-mark-zhixing" viewBox="0 0 62 68" aria-hidden="true">
+            <image href={asset('assets/logo-zhixing.png')} x="0" y="0" width="451" height="68"/>
+          </svg>
+          <strong>中交武汉智行国际有限公司</strong>
+        </div>
       </div>
     </div>
     <a href="#about" className="scroll">SCROLL <span/></a>
