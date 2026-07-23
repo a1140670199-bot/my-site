@@ -110,8 +110,10 @@ button.contact-card-line:hover,.contact-card-line:hover{border-color:rgba(43,184
 .career-capabilities span:not(:last-child):after{content:'';width:1px;height:24px;margin:0 24px;background:rgba(255,255,255,.18)}
 .career-capabilities svg{width:22px;height:22px;stroke-width:1.5;color:#2bb8ff;filter:drop-shadow(0 0 10px rgba(43,184,255,.24))}
 .hero-career>p{margin:16px 0 8px;font-size:13px;letter-spacing:.16em;color:rgba(241,246,248,.68)}
-.career-logos{height:42px;column-gap:24px}
-.career-logos img{height:36px}
+.career-logos{display:flex;align-items:center;justify-content:flex-start;height:42px;column-gap:24px;margin:0}
+.career-logos .career-logo{display:block;height:30px;margin:0;overflow:hidden;color:#fff;filter:brightness(0) invert(1) drop-shadow(0 6px 12px rgba(0,0,0,.24));opacity:.88}
+.career-logo-zhghy{width:235px}
+.career-logo-zhixing{width:198px}
 
 @media(max-width:720px){
   .hero-career{left:22px;bottom:clamp(36px,calc(736px - 100vh),76px);width:calc(100vw - 44px)}
@@ -125,5 +127,7 @@ button.contact-card-line:hover,.contact-card-line:hover{border-color:rgba(43,184
   .career-capabilities svg{width:16px;height:16px}
   .hero-career>p{margin:12px 0 6px;font-size:11px}
   .career-logos{height:34px;column-gap:14px}
-  .career-logos img{height:28px}
+  .career-logos .career-logo{height:22px}
+  .career-logo-zhghy{width:173px}
+  .career-logo-zhixing{width:145px}
 }

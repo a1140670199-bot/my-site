@@ -169,14 +169,18 @@ function App(){
         <span>DIGITAL IMPLEMENTATION ENGINEER</span>
       </div>
       <div className="career-capabilities" aria-label="核心能力">
-        <span><Network aria-hidden="true"/>道路设计</span>
+        <span><Network aria-hidden="true"/>市政设计</span>
         <span><Layers3 aria-hidden="true"/>数字化实施</span>
-        <span><Sparkles aria-hidden="true"/>AI 工具应用</span>
+        <span><Sparkles aria-hidden="true"/>AI 赋能</span>
       </div>
       <p>履职经历</p>
       <div className="career-logos">
-        <img src={asset('assets/logo-zhghy.png')} alt="珠海市规划设计研究院"/>
-        <img src={asset('assets/logo-zhixing.png')} alt="中交武汉智行国际有限公司"/>
+        <svg className="career-logo career-logo-zhghy" viewBox="0 0 1819 232" role="img" aria-label="珠海市规划设计研究院">
+          <image href={asset('assets/logo-zhghy.png')} x="-58" y="-72" width="1920" height="434"/>
+        </svg>
+        <svg className="career-logo career-logo-zhixing" viewBox="0 0 449 68" role="img" aria-label="中交武汉智行国际有限公司">
+          <image href={asset('assets/logo-zhixing.png')} x="0" y="0" width="451" height="68"/>
+        </svg>
       </div>
     </div>
     <a href="#about" className="scroll">SCROLL <span/></a>
