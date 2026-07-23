@@ -164,7 +164,15 @@ function App(){
     <div className="hero-media" style={{backgroundImage:`url(${asset('assets/hero-v5.png')})`}} aria-hidden="true"/><div className="hero-shade"/>
     <TypingHeadline/>
     <div className="hero-career">
-      <div className="career-role"><strong>数字化实施工程师</strong><span>DIGITAL IMPLEMENTATION ENGINEER</span></div>
+      <div className="career-role">
+        <strong><b>林晓杰</b><i aria-hidden="true"/>工程数字化实施工程师</strong>
+        <span>DIGITAL IMPLEMENTATION ENGINEER</span>
+      </div>
+      <div className="career-capabilities" aria-label="核心能力">
+        <span><Network aria-hidden="true"/>道路设计</span>
+        <span><Layers3 aria-hidden="true"/>数字化实施</span>
+        <span><Sparkles aria-hidden="true"/>AI 工具应用</span>
+      </div>
       <p>履职经历</p>
       <div className="career-logos">
         <img src={asset('assets/logo-zhghy.png')} alt="珠海市规划设计研究院"/>

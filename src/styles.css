@@ -97,3 +97,33 @@ button.contact-card-line:hover,.contact-card-line:hover{border-color:rgba(43,184
 .project-copy a{border-color:rgba(40,183,255,.38);background:rgba(40,183,255,.045)}
 .project-copy a:hover{background:rgba(40,183,255,.13);box-shadow:0 13px 28px rgba(0,0,0,.32),0 0 22px rgba(40,183,255,.12)}
 .typing-cursor{box-shadow:0 0 18px rgba(40,183,255,.58)}
+
+/* Hero profile proof strip: approved concept without CTA buttons */
+.hero-career{bottom:clamp(52px,calc(812px - 100vh),98px);width:min(760px,calc(100vw - 56px))}
+.career-role{gap:5px}
+.career-role strong{display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.2;font-weight:500;letter-spacing:.035em}
+.career-role strong b{font-size:23px;font-weight:800;letter-spacing:.06em}
+.career-role strong i{width:6px;height:6px;flex:none;border-radius:50%;background:#2bb8ff;box-shadow:0 0 16px rgba(43,184,255,.72)}
+.career-role span{font-size:9px;letter-spacing:.2em;color:rgba(236,244,248,.58)}
+.career-capabilities{display:flex;align-items:center;width:max-content;max-width:100%;margin-top:19px;padding:13px 0;border-top:1px solid rgba(255,255,255,.13);border-bottom:1px solid rgba(255,255,255,.13)}
+.career-capabilities span{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.04em;color:rgba(242,247,249,.82);white-space:nowrap}
+.career-capabilities span:not(:last-child):after{content:'';width:1px;height:24px;margin:0 24px;background:rgba(255,255,255,.18)}
+.career-capabilities svg{width:22px;height:22px;stroke-width:1.5;color:#2bb8ff;filter:drop-shadow(0 0 10px rgba(43,184,255,.24))}
+.hero-career>p{margin:16px 0 8px;font-size:13px;letter-spacing:.16em;color:rgba(241,246,248,.68)}
+.career-logos{height:42px;column-gap:24px}
+.career-logos img{height:36px}
+
+@media(max-width:720px){
+  .hero-career{left:22px;bottom:clamp(36px,calc(736px - 100vh),76px);width:calc(100vw - 44px)}
+  .career-role strong{gap:8px;font-size:14px}
+  .career-role strong b{font-size:17px}
+  .career-role strong i{width:5px;height:5px}
+  .career-role span{font-size:8px}
+  .career-capabilities{width:100%;margin-top:14px;padding:10px 0}
+  .career-capabilities span{gap:6px;font-size:10px;letter-spacing:0}
+  .career-capabilities span:not(:last-child):after{height:18px;margin:0 9px}
+  .career-capabilities svg{width:16px;height:16px}
+  .hero-career>p{margin:12px 0 6px;font-size:11px}
+  .career-logos{height:34px;column-gap:14px}
+  .career-logos img{height:28px}
+}
